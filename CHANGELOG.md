@@ -1,5 +1,12 @@
 # Änderungen
 
+## v0.13 (30.11.2026)
+
+- Neue Seite Flip 08.12. (flip-0812.html): Der 08.12. läuft als Flipped Classroom. Drei Videos zu 4.3 und 4.4 mit je drei Kontrollfragen (Lösung aufklappbar), Ablauf im Raum, Nachmittag als Selbstlernphase mit zwei Checkpoints. Prüfer für Checkpoint 1 (operativer Cashflow Jahr 4, Kapitalwert, IRR der Fräse) meldet nur „im Zielkorridor“ oder „bitte prüfen“; Vorlage für die Tabelle in Teams. Lehrendenbereich mit PIN: Videolinks eintragen, Protokoll der Prüfungen je Gruppe.
+- Live-Quiz: neuer Satz „Video-Check 08.12.“ (set=flip) mit fünf Fragen zu den Videos.
+- Termine: 08.12. jetzt 8:30 bis 12:00, danach Selbstlernphase; Link auf die Flip-Seite. Vorlesung Kapitel 4 verlinkt Flip-Seite und Video-Check.
+- Kapitel 4: neue Folie 26 kündigt den Flip an; Folie 51 (Gesamtfall) mit Checkpoints und Abgabe Mittwoch, 20 Uhr. Folien ab 26 rücken um eins nach hinten. PDF aktualisiert.
+
 ## v0.12 (28.11.2026)
 
 - Neues Gruppenspiel Kapitalwert-Börse (boerse.html) für ReFi II Kapitel 2: Talheimer Kunststofftechnik GmbH (erfunden), acht Investitionsanträge, 1.000 TEUR Budget. Runden Bauchgefühl, Rechnen und Auswahl im Ausschuss (Eingaben live für alle Mitglieder), Zinsschock mit Regler am Beamer und Kapitalwertkurven, Auflösung mit Vergleich der Strategien Bauch, Amortisation, Zinsfuß und Kapitalwert, Punkte, Siegerehrung, ewige Rangliste. Spielleitung mit PIN, Demo-Modus, Spiel per Code wieder öffnen, Teilnehmende entfernen.

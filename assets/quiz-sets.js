@@ -48,6 +48,13 @@ window.QSETS = {
   {q:"Wann schreibt man die Executive Summary?",o:["Zuerst", "Zuletzt", "Nie", "Nur für Banken"],a:1,e:"Sie verdichtet den fertigen Plan."},
   {q:"Typisches Warnzeichen im Business Plan?",o:["Quellen je Zahl", "Hockeyschläger ohne Begründung", "Stresstest", "Planbilanz"],a:1,e:"Planungsfehlschluss: Optimismus bei Dauer und Wachstum."}
  ]},
+ flip: { title: "Video-Check 08.12.: Außen- und Innenfinanzierung", qs: [
+  {q:"Annuitäten- und Abzahlungsdarlehen über 100.000 € zu 5 %, 5 Jahre. Welches kostet mehr Zinsen?",o:["das Annuitätendarlehen, weil anfangs weniger getilgt wird","das Abzahlungsdarlehen, weil die erste Rate höher ist","beide gleich viel, weil Zins und Laufzeit gleich sind","das hängt vom Steuersatz ab"],a:0,e:"Bei der Annuität ist die Tilgung anfangs kleiner, die Restschuld bleibt länger hoch: 15.487 € gegen 15.000 € Zinsen."},
+  {q:"Eine Dreiprozentanleihe notiert zu 100. Der Marktzins steigt auf 4 %. Was passiert mit dem Kurs?",o:["er fällt auf rund 95,55","er steigt auf rund 104,71","er bleibt bei 100, weil der Kupon fest ist","er fällt auf 75, weil der Zins um ein Drittel steigt"],a:0,e:"Kurs = Barwert von Kupons und Rückzahlung. Mit 4 % abgezinst sind die festen Zahlungen weniger wert."},
+  {q:"2 % Skonto bei 10 Tagen, netto 30 Tage. Welchem Jahreszins entspricht es, das Skonto nicht zu ziehen (Näherung)?",o:["rund 37 %","rund 2 %","rund 12 %","rund 24 %"],a:0,e:"2 / 98 × 360 / 20 = 36,7 %. Der Lieferantenkredit wirkt kostenlos und ist oft der teuerste Kredit."},
+  {q:"Was kennzeichnet echtes Factoring?",o:["der Factor trägt das Ausfallrisiko der Forderungen","der Verkäufer haftet weiter für den Ausfall","die Abtretung wird dem Kunden nie mitgeteilt","es werden nur künftige Forderungen verkauft"],a:0,e:"Echt heißt mit Delkredere: Das Ausfallrisiko geht auf den Factor über. Offen oder still ist eine andere Frage."},
+  {q:"Wann wächst nach Lohmann-Ruchti die Kapazität ohne frisches Kapital?",o:["wenn die Abschreibungen über die Preise verdient und sofort reinvestiert werden","wenn das Unternehmen degressiv abschreibt","wenn die Maschinen länger halten als geplant","wenn die Gewinne vollständig ausgeschüttet werden"],a:0,e:"Abschreibungen fließen nur zurück, wenn die Preise sie decken. Reinvestiert wächst der Bestand bis zur Grenze 2n / (n + 1)."}
+ ]},
  kap4: { title: "ReFi II, Kapitel 4: Finanzierung", qs: [
   {q:"Pensionsrückstellungen sind",o:["Außen- und Eigenfinanzierung", "Innen- und Fremdfinanzierung", "Außen- und Fremdfinanzierung", "Innen- und Eigenfinanzierung"],a:1,e:"Mittel aus dem Umsatz, Verpflichtung ist Fremdkapital."},
   {q:"GKR 10 %, Zins 8 %, FK 50 %: EKR?",o:["10 %", "12 %", "14 %", "8 %"],a:1,e:"10 + 2 × 50 / 50 = 12 %."},

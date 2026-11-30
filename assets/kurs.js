@@ -69,6 +69,8 @@ window.KURS = {
             { t: "Kapitel 4 Finanzierung (Folien, PDF ohne Lösungsfolien)", href: "unterlagen/261204_REFI_II_Kap4_Finanzierung.pdf" },
             { t: "Tools Kapitel 4: Leverage, Value at Risk, Darlehen, Anleihe, Skonto, Selbstfinanzierung, Lohmann-Ruchti", href: "tools-k4f.html" },
             { t: "Übungsaufgaben Kapitel 4 als Excel (D01 bis D08)", href: "unterlagen/ReFi_II_Kap4_Uebungen_Aufgaben.xlsx" },
+            { t: "Flip 08.12.: drei Videos zu 4.3 und 4.4, Kontrollfragen, Checkpoints zum Gesamtfall", href: "flip-0812.html" },
+            { t: "Video-Check 08.12. (Live-Quiz)", href: "live-quiz.html?set=flip" },
             { t: "Gesamtfall Küstenwerkstatt (Excel E01, Kapitel 1 bis 4)", href: "unterlagen/ReFi_II_Gesamtfall_Aufgabe.xlsx" },
             { t: "Live-Quiz Kapitel 4", href: "live-quiz.html?set=kap4" },
             { t: "Klausuren zum Üben, 60 oder 120 Minuten, Kapitel frei wählbar", href: "pruefung.html" }
@@ -84,7 +86,7 @@ KURS.termine = [
   { d: "2026-11-30", tag: "Montag", zeit: "8:30 bis 16:15", ch: ["r2k2"], items: [["ReFi II, Kapitel 2: Investitionsrechnung", "Statische Verfahren, Kapitalwert und Annuität, interner Zinsfuß und seine Fallen, Nutzungsdauer und Steuern, Unsicherheit und Nutzwert; Live-Quiz."]], link: ["tools-k2.html", "Zu den Tools"] },
   { d: "2026-12-01", tag: "Dienstag", zeit: "8:30 bis 11:45", ch: ["r2k3"], items: [["ReFi II, Kapitel 3: Business Case", "Integrierte Planung und Bankensicht, Business Case BigBag mit Sensitivität, Stresstest, Fallstudie Santa Beach."]], link: ["tools-k2.html#bigbag", "Zum BigBag-Tool"] },
   { d: "2026-12-04", tag: "Freitag", zeit: "8:30 bis 11:45", ch: ["r2k4"], items: [["ReFi II, Kapitel 4: Finanzierung, Blöcke 4.1 und 4.2", "Finanzierungsarten und Ziele, Leverage-Effekt, Value at Risk, Bonität und Rating; Ratingrecherche als Hausaufgabe."]], link: ["tools-k4f.html", "Zu den Tools"] },
-  { d: "2026-12-08", tag: "Dienstag", zeit: "8:30 bis 16:15", ch: ["r2k4"], items: [["ReFi II, Kapitel 4: Blöcke 4.3 und 4.4", "Außen- und Innenfinanzierung: Darlehen, Anleihe, Skonto, Leasing, Lohmann-Ruchti; Live-Quiz Kapitel 4."], ["Gesamtfall Küstenwerkstatt", "Gruppen erarbeiten die Entscheidungsvorlage. Danach Probeklausur zu Hause bis Mittwoch, 09.12., 22 Uhr."]], link: ["unterlagen/ReFi_II_Gesamtfall_Aufgabe.xlsx", "Gesamtfall (Excel)"] },
+  { d: "2026-12-08", tag: "Dienstag", zeit: "8:30 bis 12:00, danach Selbstlernphase", ch: ["r2k4"], items: [["Vorab: drei Videos zu 4.3 und 4.4", "Außen- und Innenfinanzierung als Flipped Classroom: Videos und Kontrollfragen bis Dienstag früh, Fragen in den Fragenkanal."], ["Im Raum", "Video-Check als Live-Quiz, Ihre Fragen, Skonto und Abfüllanlage rechnen, Start Gesamtfall Küstenwerkstatt."], ["Nachmittag", "Gesamtfall in der Gruppe mit zwei Checkpoints; Folie bis Mittwoch, 09.12., 20 Uhr, Probeklausur bis 22 Uhr."]], link: ["flip-0812.html", "Flip 08.12.: Videos und Checkpoints"] },
   { d: "2026-12-10", tag: "Donnerstag", zeit: "8:30 bis 11:45", ch: ["r2k4"], items: [["Gesamtfall vor dem Kreditausschuss", "Vorträge, Entscheidung, Lösung."], ["Klausurvorbereitung", "Auswertung der Probeklausur, Lückenklinik zu den schwächsten Abschnitten, Fragen zur Klausur."]], link: ["pruefung.html", "Zur Prüfungsvorbereitung"] },
   { d: "2026-12-17", tag: "Donnerstag", zeit: "", ch: [], items: [["Klausur ReFi I und II", "120 Minuten, Taschenrechner. Raum und Uhrzeit laut Prüfungsplan."]], link: ["pruefung.html", "Probeklausur schreiben"] }
 ];

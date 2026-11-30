@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flip 08.12.</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.vid{border-top:1px solid var(--line);padding:14px 0}
+.vid h3{margin:0 0 4px}
+.vid .meta{color:var(--grey,#5D6971);font-size:.92em}
+.vid ol{margin:8px 0 0;padding-left:1.3em;max-width:80ch}
+.vid li{margin:6px 0}
+details.sol{display:inline}
+details.sol summary{cursor:pointer;color:var(--red);font-size:.92em}
+details.sol div{background:var(--panel);padding:6px 10px;margin-top:4px}
+.seen{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.95em}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:85ch}
+.steps>li{border-top:1px solid var(--line);padding:10px 0 10px 2.2em;position:relative}
+.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;font-weight:700;color:var(--red)}
+.cp{border:1px solid var(--line);padding:14px 16px;margin:12px 0;background:#fff}
+.cp h3{margin-top:0}
+.res{margin-top:10px}
+.res div{padding:4px 0}
+.res .y{color:#1b6e3a;font-weight:700}
+.res .n{color:var(--red);font-weight:700}
+.f{font-family:Consolas,Menlo,monospace;background:var(--panel);padding:8px 10px;white-space:pre;overflow-x:auto;display:block;max-width:100%}
+#adm[hidden]{display:none}
+#adm input[type=url]{width:100%}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Flip 08.12.: Außen- und Innenfinanzierung</h1>
+  <p class="lead">ReFi II, Kapitel 4, Blöcke 4.3 und 4.4. Am Dienstag, 08.12.2026, ist Präsenz von 8:30 bis 12:00, danach arbeiten Sie in Ihren Gruppen selbstständig weiter. Den Stoff erarbeiten Sie vorab mit drei kurzen Videos; im Raum rechnen wir, klären Ihre Fragen und starten den Gesamtfall.</p>
+  <div id="status" class="note" hidden></div>
+
+  <h2>Vor dem 08.12.: drei Videos und neun Kontrollfragen</h2>
+  <p>Zusammen rund 35 Minuten. Sehen Sie die Videos bis Dienstag früh, beantworten Sie die Kontrollfragen erst selbst und klappen Sie dann die Lösung auf. Was unklar bleibt, stellen Sie in den <a href="fragen.html">Fragenkanal</a> (Kapitel „ReFi II, Kap. 4“). Um 8:30 beginnen wir mit einem kurzen Live-Quiz zu den Videos. Die Folien stehen im <a href="unterlagen/261204_REFI_II_Kap4_Finanzierung.pdf">Foliensatz Kapitel 4</a>.</p>
+  <div id="vids"></div>
+
+  <h2>Am 08.12. im Raum</h2>
+  <ul style="max-width:80ch">
+    <li>Video-Check als Live-Quiz, danach Ihre Fragen zu den Videos</li>
+    <li>Ratingrecherche aus der Hausaufgabe, Skonto rechnen, Abfüllanlage in Dreiergruppen</li>
+    <li>Gesamtfall Küstenwerkstatt: Gruppen bilden, Rollen verteilen, Teil 1 beginnen</li>
+  </ul>
+
+  <h2>Nachmittag: Gesamtfall in der Selbstlernphase</h2>
+  <p>Sie arbeiten in Ihrer Vierergruppe im Raum, in der Bibliothek oder in Teams. Excel-Vorlage: <a href="unterlagen/ReFi_II_Gesamtfall_Aufgabe.xlsx">ReFi_II_Gesamtfall_Aufgabe.xlsx</a>, Aufgabe auf Folie 50 und 51 im Foliensatz.</p>
+  <ol class="steps">
+    <li><b>Teil 1 fertigstellen (bis etwa 14:15).</b> Operativer Cashflow Jahr 4 (Kapitel 1), Zahlungsreihe der Fräse mit Steuer und Working Capital, Kapitalwert bei 9 % und IRR (Kapitel 2). Hilfe: <a href="tools-k2.html">Tools Kapitel 2</a>.</li>
+    <li><b>Checkpoint 1.</b> Werte unten in den Prüfer eingeben. Er sagt Ihnen nur, ob Sie im Zielkorridor liegen, nicht den richtigen Wert.</li>
+    <li><b>Teil 2 (bis etwa 15:30).</b> Darlehen, Leasing und Mezzanine vergleichen: Barwert der Kosten nach Steuern (abgezinst mit dem Darlehenszins nach Steuern), DSCR und Eigenkapitalquote je Variante. Hilfe: <a href="tools-k4f.html#dar">Tool Darlehen</a>.</li>
+    <li><b>Checkpoint 2.</b> Eine Zeile je Variante in die Tabelle im Teams-Kanal eintragen (Vorlage unten). So sehen alle Gruppen, wo sie stehen.</li>
+    <li><b>Entscheidungsvorlage.</b> Eine Folie je Gruppe: investieren ja oder nein, welche Finanzierung, ein Risiko. Hochladen in den Teams-Abgabeordner bis <b>Mittwoch, 09.12., 20 Uhr</b>. Am 10.12. tragen Sie vier Minuten vor dem Kreditausschuss vor.</li>
+    <li><b>Probeklausur</b> bis Mittwoch, 09.12., 22 Uhr, auf der Seite <a href="pruefung.html">Prüfung</a>, mit anonymer Meldung Ihres Ergebnisses.</li>
+  </ol>
+  <p class="small">Fragen am Nachmittag: in den Fragenkanal oder, falls angeboten, in die Sprechstunde in Teams von 15:30 bis 16:00 (Ankündigung im Kanal).</p>
+
+  <div class="cp" id="cp1">
+    <h3>Checkpoint 1: Liegen Sie im Zielkorridor?</h3>
+    <p class="small">Werte in Tsd. €, Prozent ohne Prozentzeichen; Komma oder Punkt geht. Jede Prüfung wird mit dem Gruppennamen gespeichert, damit ich sehe, wo es hakt.</p>
+    <div class="fields">
+      <div><label for="g">Gruppe</label><input id="g" maxlength="30" placeholder="z. B. Gruppe 3"></div>
+      <div><label for="ocf">Operativer Cashflow Jahr 4</label><input id="ocf" inputmode="decimal"></div>
+      <div><label for="kw">Kapitalwert der Fräse bei 9 %</label><input id="kw" inputmode="decimal"></div>
+      <div><label for="irr">IRR der Fräse in %</label><input id="irr" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="chk" type="button">Prüfen</button></div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+
+  <div class="cp">
+    <h3>Checkpoint 2: Vorlage für die Tabelle im Teams-Kanal</h3>
+    <p class="small">Kopieren, ausfüllen, als Antwort auf den Beitrag „Checkpoint 2“ posten. Werte in Tsd. €, DSCR mit zwei Nachkommastellen, EK-Quote bilanziell.</p>
+    <code class="f" id="tpl">Gruppe: …
+Darlehen:   Barwert Kosten … | DSCR … | EK-Quote … %
+Leasing:    Barwert Kosten … | DSCR … | EK-Quote … %
+Mezzanine:  Barwert Kosten … | DSCR … | EK-Quote … %
+Empfehlung: …</code>
+    <div class="row" style="margin-top:8px"><button id="cpy" type="button" class="ghost">Vorlage kopieren</button><span id="cpym" class="small"></span></div>
+  </div>
+
+  <p style="margin-top:28px"><button id="lock" type="button" class="ghost">Lehrendenbereich</button></p>
+  <section id="adm" hidden>
+    <h2>Lehrendenbereich</h2>
+    <h3>Links zu den Videos</h3>
+    <p class="small">Teams-Link je Video eintragen und speichern. Die Seite zeigt die Links sofort allen an.</p>
+    <div id="vlinks"></div>
+    <div class="row" style="margin-top:8px"><button id="vsave" type="button">Links speichern</button><span id="vmsg" class="small"></span></div>
+    <h3 style="margin-top:22px">Protokoll Checkpoint 1</h3>
+    <div class="tbl"><table><thead><tr><th>Gruppe</th><th class="r">Versuche</th><th>Letzter Versuch</th><th>Cashflow J4</th><th>Kapitalwert</th><th>IRR</th><th>Erstmals alles im Korridor</th></tr></thead><tbody id="log"></tbody></table></div>
+    <p class="small">Lösung: operativer Cashflow Jahr 4 rund 129, Kapitalwert rund 195,1, IRR rund 30,7 %. Korridor ± 2, ± 3 und ± 0,6 Prozentpunkte.</p>
+    <div class="row"><button id="clr" type="button" class="ghost">Protokoll leeren</button><span id="clrm" class="small"></span></div>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+var PIN="2311", ADMIN=false, db=getDb(), base=db?db.ref("refi/flip0812"):null, LINKS={}, LOG={};
+var V=[
+ {id:"v1",t:"Video 1: Eigen- und Fremdkapital von außen",m:"rund 12 Minuten · Folien 27 bis 32 · Beteiligung, Darlehen, Schuldschein, Anleihe, Green Bonds",
+  q:[["Ein Annuitätendarlehen und ein Abzahlungsdarlehen über 100.000 € zu 5 % laufen 5 Jahre. Warum kostet das Annuitätendarlehen mehr Zinsen?","In den ersten Jahren wird weniger getilgt, die Restschuld bleibt länger höher: 15.487 € gegen 15.000 € Zinsen."],
+     ["Eine Dreiprozentanleihe notiert zu 100. Der Marktzins steigt auf 4 %. Was passiert mit dem Kurs, und warum?","Er fällt auf rund 95,55. Der Kurs ist der Barwert der festen Kupons und der Rückzahlung; mit 4 % abgezinst sind sie weniger wert."],
+     ["Was unterscheidet einen Green Bond von einer Sustainability-Linked-Finanzierung?","Beim Green Bond sind die Erlöse an grüne Projekte gebunden. Bei Sustainability-Linked sind die Erlöse frei, der Zins hängt an Nachhaltigkeitszielen."]]},
+ {id:"v2",t:"Video 2: Kurzfristig finanzieren und Kreditsubstitute",m:"rund 12 Minuten · Folien 33 bis 38 · Skonto, Mezzanine, Factoring, Leasing",
+  q:[["2 % Skonto bei Zahlung in 10 Tagen, netto 30 Tage. Welchem Jahreszins entspricht es, das Skonto nicht zu ziehen?","Rund 36,7 % nach der Näherung 2 / 98 × 360 / 20, exakt rund 43,9 %."],
+     ["Warum werten Banken Mezzanine oft als wirtschaftliches Eigenkapital?","Es ist nachrangig und langfristig; im Ernstfall haften die Mezzanine-Geber vor den anderen Gläubigern. Stimmrechte bekommen sie trotzdem nicht."],
+     ["Was unterscheidet echtes von unechtem Factoring?","Beim echten Factoring trägt der Factor das Ausfallrisiko (Delkredere), beim unechten bleibt es beim Verkäufer der Forderung."]]},
+ {id:"v3",t:"Video 3: Innenfinanzierung",m:"rund 10 Minuten · Folien 39 bis 47 · Selbstfinanzierung, Abschreibungen, Lohmann-Ruchti, Pensionen, Umschichtung",
+  q:[["Warum steigt der Cashflow bei degressiver Abschreibung, obwohl der Gewinn sinkt?","Die höhere Abschreibung fließt nicht ab, senkt aber die Steuer. Der Mehr-Cashflow ist gestundete Steuer: 25 % × 10.000 € = 2.500 €."],
+     ["Unter welchen Bedingungen wächst nach Lohmann-Ruchti die Kapazität ohne frisches Kapital?","Die Abschreibungen müssen in die Preise einkalkuliert, am Markt verdient, nicht ausgeschüttet und laufend in neue Anlagen gesteckt werden. Obergrenze 2n / (n + 1)."],
+     ["Warum sind einbehaltene Gewinne für die Eigentümer nicht gratis?","Das Geld gehört ihnen. Einbehalten lohnt nur, wenn es im Unternehmen mindestens die Kapitalkosten verdient."]]}
+];
+function seen(){ try{ return JSON.parse(localStorage.getItem("flip0812_seen")||"{}"); }catch(e){ return {}; } }
+function setSeen(o){ try{ localStorage.setItem("flip0812_seen",JSON.stringify(o)); }catch(e){} }
+function safeUrl(u){ return /^https:\/\//i.test(u||"")?u:""; }
+function renderVids(){
+  var s=seen();
+  document.getElementById("vids").innerHTML=V.map(function(v){ var u=safeUrl(LINKS[v.id]);
+    return '<div class="vid"><h3>'+esc(v.t)+'</h3><div class="meta">'+esc(v.m)+'</div>'+
+      '<p style="margin:8px 0">'+(u?'<a class="btn" style="text-decoration:none" href="'+esc(u)+'" target="_blank" rel="noopener">Video in Teams öffnen</a>':'<span class="badge">Video folgt bis Sonntag, 06.12., im Teams-Kanal</span>')+'</p>'+
+      '<ol>'+v.q.map(function(q){ return '<li>'+esc(q[0])+' <details class="sol"><summary>Lösung</summary><div>'+esc(q[1])+'</div></details></li>'; }).join('')+'</ol>'+
+      '<label class="seen"><input type="checkbox" data-s="'+v.id+'"'+(s[v.id]?' checked':'')+'> gesehen und Fragen bearbeitet</label></div>'; }).join('');
+  [].forEach.call(document.querySelectorAll("[data-s]"),function(c){ c.onchange=function(){ var o=seen(); if(c.checked) o[c.dataset.s]=1; else delete o[c.dataset.s]; setSeen(o); }; });
+}
+renderVids();
+if(!base){ var st=document.getElementById("status"); st.hidden=false; st.textContent="Ohne Verbindung zur Datenbank: Videolinks und Protokoll sind nicht verfügbar. Der Prüfer funktioniert trotzdem."; }
+else{
+  base.child("videos").on("value",function(sn){ LINKS=sn.val()||{}; renderVids(); if(ADMIN) renderAdm(); });
+}
+/* Zielwerte des Gesamtfalls (Tsd. €, %), leicht verschleiert */
+var TG=JSON.parse(atob("eyJvY2YiOlsxMjksMl0sImt3IjpbMTk1LjEsM10sImlyciI6WzMwLjcsMC42XX0="));
+function num(s){ s=String(s||"").trim().replace(/\s/g,"").replace(/%/g,""); if(!s) return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,"").replace(",",".");
+  else s=s.replace(",","."); return parseFloat(s); }
+function inK(k,v){ return Math.abs(v-TG[k][0])<=TG[k][1]; }
+document.getElementById("chk").onclick=function(){
+  var g=document.getElementById("g").value.trim().slice(0,30), R=document.getElementById("res");
+  if(!g){ R.innerHTML='<div class="n">Bitte zuerst den Gruppennamen eintragen.</div>'; document.getElementById("g").focus(); return; }
+  var F=[["ocf","Operativer Cashflow Jahr 4"],["kw","Kapitalwert bei 9 %"],["irr","IRR"]], rec={g:g,ts:base?firebase.database.ServerValue.TIMESTAMP:Date.now()}, all=true, out=[];
+  F.forEach(function(f){ var v=num(document.getElementById(f[0]).value);
+    if(isNaN(v)){ all=false; out.push('<div class="n">'+f[1]+': bitte eine Zahl eintragen</div>'); return; }
+    var ok=inK(f[0],v); if(!ok) all=false; rec[f[0]]=v; rec[f[0]+"_ok"]=ok;
+    out.push('<div class="'+(ok?'y':'n')+'">'+f[1]+': '+(ok?'im Zielkorridor':'bitte prüfen')+'</div>'); });
+  rec.all=all;
+  if(all) out.push('<div style="margin-top:6px">Alles im Zielkorridor. Weiter mit Teil 2: Finanzierungsvergleich.</div>');
+  else out.push('<div class="small" style="margin-top:6px">Typische Stellen: Steuer auf das Zusatzergebnis, Abschreibung als Steuerschild, Working Capital in Jahr 1 und Freigabe in Jahr 6, Restwert nach Steuern.</div>');
+  R.innerHTML=out.join("");
+  if(base && Object.keys(rec).length>3) base.child("cp1").push(rec).catch(function(){});
+};
+document.getElementById("cpy").onclick=function(){ var t=document.getElementById("tpl").textContent, m=document.getElementById("cpym");
+  try{ navigator.clipboard.writeText(t).then(function(){ m.textContent=" kopiert"; },function(){ m.textContent=" bitte markieren und kopieren"; }); }catch(e){ m.textContent=" bitte markieren und kopieren"; } };
+document.getElementById("lock").onclick=function(){
+  if(ADMIN){ ADMIN=false; this.textContent="Lehrendenbereich"; document.getElementById("adm").hidden=true; return; }
+  var b=this; if(sessionPin()){ openAdm(b); return; }
+  var st=document.getElementById("status"); st.hidden=false; st.innerHTML='<div class="row"><label for="pin" style="margin:0">PIN</label><input id="pin" type="password" inputmode="numeric" style="width:120px"><button type="button" id="pinok">Freischalten</button></div>';
+  document.getElementById("pinok").onclick=function(){ if(document.getElementById("pin").value===PIN){ try{ localStorage.setItem("lq_pin",PIN); }catch(e){} st.hidden=true; openAdm(b); } else document.getElementById("pin").value=""; };
+};
+function sessionPin(){ try{ return localStorage.getItem("lq_pin")===PIN||localStorage.getItem("ch_pin")===PIN; }catch(e){ return false; } }
+function openAdm(b){ ADMIN=true; b.textContent="Lehrendenbereich schließen"; document.getElementById("adm").hidden=false; renderAdm();
+  if(base) base.child("cp1").on("value",function(sn){ LOG=sn.val()||{}; renderLog(); }); }
+function renderAdm(){
+  document.getElementById("vlinks").innerHTML=V.map(function(v){ return '<label for="u_'+v.id+'">'+esc(v.t)+'</label><input type="url" id="u_'+v.id+'" placeholder="https://teams.microsoft.com/..." value="'+esc(LINKS[v.id]||"")+'">'; }).join("");
+}
+document.getElementById("vsave").onclick=function(){ var o={}, bad=false, m=document.getElementById("vmsg");
+  V.forEach(function(v){ var u=document.getElementById("u_"+v.id).value.trim(); if(u&&!safeUrl(u)) bad=true; if(u) o[v.id]=u; });
+  if(bad){ m.textContent=" Links müssen mit https:// beginnen."; return; }
+  if(!base){ m.textContent=" Keine Datenbank."; return; }
+  base.child("videos").set(o).then(function(){ m.textContent=" gespeichert"; setTimeout(function(){m.textContent="";},3000); },function(e){ m.textContent=" Fehler: "+e.code; }); };
+function hm(ts){ if(!ts) return ""; var d=new Date(ts); return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}); }
+function fmt(v,ok){ return v==null?"":'<span class="'+(ok?'ok':'')+'" style="color:'+(ok?'#1b6e3a':'var(--red)')+'">'+String(v).replace(".",",")+'</span>'; }
+function renderLog(){
+  var G={}; Object.keys(LOG).forEach(function(k){ var r=LOG[k]; var key=(r.g||"?").toLowerCase(); var g=G[key]||(G[key]={g:r.g,n:0,last:null,first:null}); g.n++;
+    if(!g.last||(r.ts||0)>(g.last.ts||0)) g.last=r; if(r.all&&(!g.first||(r.ts||0)<g.first)) g.first=r.ts; });
+  var arr=Object.keys(G).map(function(k){return G[k];}).sort(function(a,b){ return (a.first?0:1)-(b.first?0:1)||String(a.g).localeCompare(String(b.g)); });
+  document.getElementById("log").innerHTML=arr.length?arr.map(function(g){ var l=g.last; return '<tr><td>'+esc(g.g)+'</td><td class="r">'+g.n+'</td><td>'+hm(l.ts)+'</td><td>'+fmt(l.ocf,l.ocf_ok)+'</td><td>'+fmt(l.kw,l.kw_ok)+'</td><td>'+fmt(l.irr,l.irr_ok)+'</td><td>'+(g.first?hm(g.first):'noch nicht')+'</td></tr>'; }).join(""):'<tr><td colspan="7" class="muted">Noch keine Prüfungen.</td></tr>';
+}
+document.getElementById("clr").onclick=function(){ var b=this, m=document.getElementById("clrm");
+  if(b.dataset.arm!=="1"){ b.dataset.arm="1"; b.textContent="Wirklich leeren?"; m.textContent=" zweiter Klick löscht alle Einträge"; setTimeout(function(){ b.dataset.arm=""; b.textContent="Protokoll leeren"; m.textContent=""; },4000); return; }
+  if(base) base.child("cp1").remove(); b.dataset.arm=""; b.textContent="Protokoll leeren"; m.textContent=" geleert"; };
+</script>
+</body>
+</html>
