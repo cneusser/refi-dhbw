@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formelsammlung ReFi</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.fm{border-top:1px solid var(--line);padding:16px 0 10px}
+.fx,.lg{break-inside:avoid} .fm h3,.fm .ref{break-after:avoid}
+.fm h3{margin:0 0 2px;font-size:18px}
+.fm .ref{font-size:12.5px;color:var(--grey)}
+.fx{background:var(--panel);padding:8px 12px;margin:10px 0;font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:14px;line-height:1.55;max-width:100%;overflow-x:auto}
+.fx div{white-space:pre-wrap}
+.lg{border-collapse:collapse;margin:6px 0 8px;font-size:14px;max-width:85ch}
+.lg td{border-bottom:1px dashed var(--line);padding:3px 12px 3px 0;vertical-align:top}
+.lg td:first-child{font-weight:700;white-space:nowrap;padding-right:16px}
+.fm p{max-width:85ch;margin:6px 0}
+.fm .k{font-weight:700}
+.kh{font-size:22px;font-weight:700;color:var(--red);margin-top:26px;scroll-margin-top:10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.toc a{border:1px solid var(--line);padding:3px 9px;text-decoration:none;color:var(--ink);font-size:13px}
+@media print{ header,nav,.noprint,.toc{display:none!important} .wrap{max-width:none;padding:0} .fx{background:#f1f3f4} body{font-size:11pt} .kh{break-after:avoid} a{color:inherit;text-decoration:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Formelsammlung</h1>
+  <p class="lead">Alle Formeln aus ReFi I und II mit Legende, Herleitung, Rechenbeispiel und typischer Falle. Der Verweis führt zur Folie im Foliensatz. Entwurf.</p>
+  <div class="row noprint"><input id="q" placeholder="Formel oder Begriff suchen, zum Beispiel WACC" style="max-width:420px" aria-label="Formel suchen"><select id="ch" style="width:auto" aria-label="Kapitel"><option value="">alle Kapitel</option></select><a class="btn ghost" href="unterlagen/ReFi_Formelsammlung.pdf">Als PDF</a></div>
+  <div class="toc" id="toc"></div>
+  <div id="list"></div>
+  <p class="small muted" style="margin-top:22px">Schreibweise: ^ steht für „hoch“, × für mal, Σ für die Summe, Π für das Produkt. Zinsen und Renditen in Dezimalform einsetzen (10 % = 0,10). Grundlagen: Coenenberg, Fischer und Günther (2016); Perridon, Steiner und Rathgeber (2022); Kruschwitz (2019); Brealey, Myers und Allen (2023).</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/formeln.js"></script>
+<script>
+(function(){
+  var F = window.FORMELN || [], order = [];
+  F.forEach(function(f){ if(order.indexOf(f.kap) < 0) order.push(f.kap); });
+  document.getElementById("ch").innerHTML += order.map(function(k){ return '<option>' + esc(k) + '</option>'; }).join("");
+  function card(f){
+    var link = f.link ? '<a href="unterlagen/' + esc(f.pdf) + '#page=' + f.folie + '">Folie ' + f.folie + '</a>' : 'Folie ' + f.folie + ' (Anhang)';
+    return '<div class="fm" id="' + esc(f.id) + '"><h3>' + esc(f.t) + '</h3><div class="ref">' + esc(f.kap) + ', ' + link + '</div>' +
+      '<div class="fx">' + f.f.map(function(x){ return '<div>' + esc(x) + '</div>'; }).join("") + '</div>' +
+      '<table class="lg">' + f.l.map(function(l){ return '<tr><td>' + esc(l[0]) + '</td><td>' + esc(l[1]) + '</td></tr>'; }).join("") + '</table>' +
+      (f.h ? '<p><span class="k">Herleitung.</span> ' + esc(f.h) + '</p>' : '') +
+      (f.b ? '<p><span class="k">Beispiel.</span> ' + esc(f.b) + '</p>' : '') +
+      (f.x ? '<p><span class="k">Typische Falle.</span> ' + esc(f.x) + '</p>' : '') + '</div>';
+  }
+  function draw(){
+    var q = document.getElementById("q").value.trim().toLowerCase(), c = document.getElementById("ch").value;
+    var L = F.filter(function(f){ return (!c || f.kap === c) && (!q || JSON.stringify(f).toLowerCase().indexOf(q) > -1); });
+    var ks = order.filter(function(k){ return L.some(function(f){ return f.kap === k; }); });
+    document.getElementById("toc").innerHTML = ks.map(function(k, i){ return '<a href="#k' + i + '">' + esc(k) + '</a>'; }).join("");
+    document.getElementById("list").innerHTML = L.length ? ks.map(function(k, i){ return '<div class="kh' + (i ? '' : ' first') + '" id="k' + i + '">' + esc(k) + '</div>' + L.filter(function(f){ return f.kap === k; }).map(card).join(""); }).join("") : '<p class="muted">Keine Formel gefunden.</p>';
+  }
+  document.getElementById("q").oninput = draw; document.getElementById("ch").onchange = draw; draw();
+  if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

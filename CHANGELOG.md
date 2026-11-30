@@ -1,5 +1,10 @@
 # Änderungen
 
+## v0.14 (30.11.2026)
+
+- Neue Formelsammlung (formeln.html, Menüpunkt Formeln, dazu unterlagen/ReFi_Formelsammlung.pdf): 54 Formeln aus ReFi I und II mit Legende aller Symbole, Herleitung, Rechenbeispiel, typischer Falle und Verweis auf die Folie.
+- Alle Foliensätze ReFi I (Kapitel 1 bis 4) und ReFi II (Kapitel 1 bis 4): Auf 63 Folien mit Formeln steht jetzt eine Legende; wo die Folie nur Zahlen zeigt, steht die allgemeine Formel dabei. Herleitung, Beispiel und Falle stehen in den Speakernotes. PDFs aktualisiert.
+
 ## v0.13 (30.11.2026)
 
 - Neue Seite Flip 08.12. (flip-0812.html): Der 08.12. läuft als Flipped Classroom. Drei Videos zu 4.3 und 4.4 mit je drei Kontrollfragen (Lösung aufklappbar), Ablauf im Raum, Nachmittag als Selbstlernphase mit zwei Checkpoints. Prüfer für Checkpoint 1 (operativer Cashflow Jahr 4, Kapitalwert, IRR der Fräse) meldet nur „im Zielkorridor“ oder „bitte prüfen“; Vorlage für die Tabelle in Teams. Lehrendenbereich mit PIN: Videolinks eintragen, Protokoll der Prüfungen je Gruppe.
