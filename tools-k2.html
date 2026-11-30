@@ -76,7 +76,7 @@ table.out td.bad{color:var(--red);font-weight:700}
     <div class="fields">
       <div><label for="w_rf">Risikoloser Zins: <b id="w_rfv"></b></label><input type="range" id="w_rf" min="-0.5" max="6" step="0.05" value="2.5"></div>
       <div><label for="w_b">Beta: <b id="w_bv"></b></label><input type="range" id="w_b" min="0.3" max="2" step="0.01" value="0.95"></div>
-      <div><label for="w_mrp">Marktrisikoprämie: <b id="w_mrpv"></b></label><input type="range" id="w_mrp" min="3" max="9" step="0.25" value="6"></div>
+      <div><label for="w_mrp">Marktrisikoprämie rM − rf: <b id="w_mrpv"></b></label><input type="range" id="w_mrp" min="3" max="9" step="0.25" value="6"></div>
       <div><label for="w_fk">Fremdkapitalzins vor Steuern: <b id="w_fkv"></b></label><input type="range" id="w_fk" min="0.5" max="10" step="0.1" value="4.5"></div>
       <div><label for="w_ek">Eigenkapitalquote (Marktwerte): <b id="w_ekv"></b></label><input type="range" id="w_ek" min="10" max="100" step="1" value="50"></div>
       <div><label for="w_s">Steuersatz: <b id="w_sv"></b></label><input type="range" id="w_s" min="0" max="40" step="1" value="30"></div>
@@ -84,7 +84,7 @@ table.out td.bad{color:var(--red);font-weight:700}
     <div class="kpis" id="w_kpi" style="margin-top:14px"></div>
     <div class="chart" id="w_chart" style="margin-top:12px"></div>
     <div class="aha" id="w_aha"></div>
-    <p class="small muted">Vergleich E.ON 2018: rf 1,25 %, β 0,95, Prämie 6,25 %, Eigenkapitalkosten 7,2 %, WACC nach Steuern 4,7 %. Aufgabe B05.</p>
+    <p class="small muted">Die Marktrisikoprämie ist schon die Differenz rM − rf, nicht die Marktrendite rM. Eigenkapitalkosten = rf + β × Prämie. Vergleich E.ON 2018: rf 1,25 %, β 0,95, Prämie 6,25 % (also rM 7,5 %), Eigenkapitalkosten 7,2 %, WACC nach Steuern 4,7 %. Aufgabe B05.</p>
   </section>
 
   <section class="tool" id="irr">

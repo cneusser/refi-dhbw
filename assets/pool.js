@@ -342,9 +342,9 @@ var GEN = {
  wacc: { ch: "r2k2", ref: "2.2 Kalkulationszins", pts: 3, make: function(r){
    var rf = rnd(r,1,4,0.25), b = rnd(r,0.7,1.5,0.05), mrp = rnd(r,4.5,7,0.25), fk = rnd(r,3,7,0.5), ek = rnd(r,0.3,0.7,0.05), s = rnd(r,0.25,0.35,0.01);
    var rek = rf + b*mrp, w = ek*rek + (1-ek)*fk*(1-s);
-   return { q: "Risikoloser Zins " + eur(rf,2) + " %, Beta " + eur(b,2) + ", Marktrisikoprämie " + eur(mrp,2) + " %, Fremdkapitalzins vor Steuern " + eur(fk,1) + " %, Eigenkapitalquote " + eur(ek*100,0) + " %, Steuersatz " + eur(s*100,0) + " %.",
+   return { q: "Risikoloser Zins " + eur(rf,2) + " %, Beta " + eur(b,2) + ", Marktrisikoprämie (rM − rf) " + eur(mrp,2) + " %, Fremdkapitalzins vor Steuern " + eur(fk,1) + " %, Eigenkapitalquote " + eur(ek*100,0) + " %, Steuersatz " + eur(s*100,0) + " %.",
      ans: [{ l: "Eigenkapitalkosten in %", v: rek, tol: 0.02 }, { l: "WACC nach Steuern in %", v: w, tol: 0.02 }],
-     e: "rEK = " + eur(rf,2) + " + " + eur(b,2) + " × " + eur(mrp,2) + " = " + eur(rek,2) + " %. WACC = " + eur(ek,2) + " × " + eur(rek,2) + " + " + eur(1-ek,2) + " × " + eur(fk,1) + " × " + eur(1-s,2) + " = " + eur(w,2) + " %." }; } },
+     e: "rEK = rf + β × (rM − rf); die Prämie ist schon die Differenz rM − rf, also rEK = " + eur(rf,2) + " + " + eur(b,2) + " × " + eur(mrp,2) + " = " + eur(rek,2) + " %. WACC = " + eur(ek,2) + " × " + eur(rek,2) + " + " + eur(1-ek,2) + " × " + eur(fk,1) + " × " + eur(1-s,2) + " = " + eur(w,2) + " %." }; } },
  amo: { ch: "r2k2", ref: "2.3 Amortisation", pts: 2, make: function(r){
    var A = rnd(r,100,400,20), C = Math.round(A*rnd(r,0.2,0.35,0.01)), i = rnd(r,0.06,0.12,0.01), st = A/C, dyn = -Math.log(1 - A*i/C)/Math.log(1+i);
    return { q: "Investition " + eur(A,0) + " Tsd. €, konstante Rückflüsse " + eur(C,0) + " Tsd. € p. a. Berechnen Sie die statische und die dynamische Amortisationsdauer bei " + eur(i*100,0) + " % (unterjährig linear bzw. stetig gerechnet).",

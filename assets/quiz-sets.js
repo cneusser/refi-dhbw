@@ -30,7 +30,7 @@ window.QSETS = {
   {q:"Der Zins steigt. Welcher Kapitalwert fällt stärker?",o:["Projekt mit frühen Rückflüssen", "Projekt mit späten Rückflüssen", "Beide gleich", "Keiner"],a:1,e:"Späte Rückflüsse werden über mehr Perioden abgezinst."},
   {q:"E: −10.000; +20.000. F: −20.000; +35.000. i = 10 %. Wahl?",o:["E wegen IRR 100 %", "F wegen höherem Kapitalwert", "Beide", "Keines"],a:1,e:"KW E 8.182, F 11.818; Differenz verzinst sich mit 50 %."},
   {q:"Excel NBW(10 %; C0:C5) mit Investition in C0 ist",o:["richtig", "zu klein, C0 wird mit abgezinst", "zu groß", "der IRR"],a:1,e:"Richtig: NBW(i; C1:C5) + C0."},
-  {q:"rf 2 %, Beta 1,2, Prämie 6 %: Eigenkapitalkosten?",o:["8,0 %", "9,2 %", "7,2 %", "10,0 %"],a:1,e:"2 + 1,2 × 6 = 9,2 %."},
+  {q:"rf 2 %, Beta 1,2, Marktrisikoprämie (rM − rf) 6 %: Eigenkapitalkosten?",o:["8,0 %", "9,2 %", "7,2 %", "6,8 %"],a:1,e:"2 + 1,2 × 6 = 9,2 %. Die Prämie ist schon rM − rf; 6,8 % entstünde, wenn man 6 % fälschlich als rM einsetzt: 2 + 1,2 × (6 − 2)."},
   {q:"Wie viele interne Zinsfüße kann −1.000; +3.010; −2.020 haben?",o:["keinen", "einen", "zwei", "unendlich viele"],a:2,e:"Zwei Vorzeichenwechsel: 1 % und 100 %."},
   {q:"Was erfasst die Amortisationsdauer nicht?",o:["Die Investition", "Zahlungen nach dem Amortisationszeitpunkt", "Frühe Rückflüsse", "Die Laufzeit bis zur Amortisation"],a:1,e:"Sie ist ein Risikomaß, kein Wertmaß."},
   {q:"Degressive statt lineare AfA: Kapitalwert nach Steuern",o:["sinkt", "steigt, weil Steuern später fallen", "bleibt gleich", "wird null"],a:1,e:"Die Steuer wird verschoben, der Zinsvorteil zählt."},
