@@ -1,5 +1,10 @@
 # Änderungen
 
+## v0.16 (03.12.2026)
+
+- Neue Seite feedback.html: anonymes Kurzfeedback zu einer Lehreinheit (sechs Aussagen auf einer Skala von 1 bis 5, Tempo, Schulnote, drei offene Fragen). Einheit über ?v=be (Break-Even) oder ?v=en (Sourcing). Lehrendenbereich mit PIN: Mittelwerte, Verteilungen, Freitexte in zufälliger Reihenfolge, CSV-Export, Löschen.
+- Termin 04.12.: Kapitel 3 ab Folie 23, danach Sondereinheit Break-Even mit Feedback; Kapitel 4 beginnt am 08.12.
+
 ## v0.15 (03.12.2026)
 
 - Termine 04.12., 08.12. und 10.12. online in Teams; der 04.12. beginnt mit dem Rest von Kapitel 3 (ab Folie 23).

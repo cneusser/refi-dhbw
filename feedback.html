@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feedback Probevorlesung</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q .t{font-weight:700;margin-bottom:8px;max-width:75ch;display:block;font-size:inherit;color:var(--ink)}
+.sc{display:flex;flex-wrap:wrap;gap:6px}
+.sc label{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 10px;border:1px solid var(--line);cursor:pointer;font-weight:700;background:#fff;user-select:none}
+.sc input{position:absolute;opacity:0;width:1px;height:1px}
+.sc input:checked+span{color:#fff}
+.sc label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.sc input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--grey);max-width:420px;margin-top:4px}
+textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:1px solid var(--line)}
+.thanks{border:2px solid var(--ok,#1b6e3a);padding:16px 18px;margin:16px 0;background:#fff}
+.bar{display:flex;height:16px;background:var(--panel);max-width:320px}
+.bar span{display:block;height:100%}
+.res td{vertical-align:middle}
+.txt{border-top:1px dashed var(--line);padding:8px 0;max-width:85ch;white-space:pre-wrap}
+#adm[hidden],#form[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="h">Feedback zur Probevorlesung</h1>
+  <p class="lead" id="lead">Zwei Minuten, anonym. Ich möchte verstehen, wie die Einheit bei Ihnen angekommen ist und was ich ändern soll. Es werden keine Namen, Matrikelnummern oder Geräte gespeichert; Freitexte bitte ohne Namen.</p>
+  <div id="status" class="note" hidden></div>
+
+  <form id="form" novalidate>
+    <div id="items"></div>
+    <div class="q"><div class="t">Wie war das Tempo?</div>
+      <div class="sc" id="tempo"></div></div>
+    <div class="q"><div class="t">Gesamteindruck als Schulnote</div>
+      <div class="sc" id="note"></div><div class="ends"><span>1 sehr gut</span><span>6 ungenügend</span></div></div>
+    <div class="q"><label class="t" for="gut">Was war gut und sollte so bleiben?</label><textarea id="gut" maxlength="1500"></textarea></div>
+    <div class="q"><label class="t" for="aendern">Was soll ich ändern? Gern konkret: Folie, Beispiel, Erklärung, Tempo.</label><textarea id="aendern" maxlength="1500"></textarea></div>
+    <div class="q"><label class="t" for="sonst">Sonst noch etwas?</label><textarea id="sonst" maxlength="1000"></textarea></div>
+    <div class="row" style="margin-top:12px"><button id="send" type="submit">Feedback absenden</button><span id="msg" class="small"></span></div>
+  </form>
+  <div id="done" class="thanks" hidden><b>Danke für Ihr Feedback.</b> Es ist anonym gespeichert. Ich werte es nach der Sitzung aus und sage Ihnen, was ich daraus mache.</div>
+
+  <p style="margin-top:30px"><button id="lock" type="button" class="ghost">Lehrendenbereich</button></p>
+  <section id="adm" hidden>
+    <h2>Auswertung</h2>
+    <div class="row"><label for="vsel" style="margin:0">Einheit</label><select id="vsel" style="width:auto"></select><button id="csv" type="button" class="ghost">CSV herunterladen</button><button id="clr" type="button" class="ghost">Antworten löschen</button><span id="am" class="small"></span></div>
+    <div id="out"></div>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* Einheiten: ?v=be (Standard) oder ?v=en. Neue Einheit: hier ergänzen. */
+var UNITS = {
+  be: { t: "Break-Even-Analyse als Grundlage unternehmerischer Entscheidungen", d: "04.12.2026" },
+  en: { t: "Digital Transformation and the Impact on Sourcing Decisions", d: "04.12.2026" }
+};
+var ITEMS = [
+  ["faden", "Der rote Faden war klar: Ich wusste jederzeit, wo wir stehen und wozu."],
+  ["verst", "Ich habe die Inhalte verstanden."],
+  ["praxis", "Fall und Beispiele waren praxisnah und haben das Thema greifbar gemacht."],
+  ["aktiv", "Die Aktivierung (Abstimmung, Partneraufgabe, Quiz) hat mir beim Lernen geholfen."],
+  ["folien", "Folien und Erklärungen waren klar und gut lesbar."],
+  ["koennen", "Ich könnte eine ähnliche Aufgabe jetzt allein lösen."]
+];
+var TEMPO = [["langsam", "zu langsam"], ["passt", "genau richtig"], ["schnell", "zu schnell"]];
+var PIN = "2311", db = getDb(), V = (location.search.match(/[?&]v=([a-z0-9]+)/) || [])[1] || "be";
+if (!UNITS[V]) V = "be";
+var base = db ? db.ref("refi/feedback") : null;
+document.getElementById("h").textContent = "Feedback: " + UNITS[V].t;
+function scale(name, vals, labels){ return vals.map(function(v, i){ return '<label><input type="radio" name="' + name + '" value="' + v + '"><span>' + esc(labels ? labels[i] : String(v)) + '</span></label>'; }).join(""); }
+document.getElementById("items").innerHTML = ITEMS.map(function(it){ return '<div class="q"><div class="t">' + esc(it[1]) + '</div><div class="sc">' + scale(it[0], [1,2,3,4,5]) + '</div><div class="ends"><span>1 trifft gar nicht zu</span><span>5 trifft voll zu</span></div></div>'; }).join("");
+document.getElementById("tempo").innerHTML = scale("tempo", TEMPO.map(function(t){ return t[0]; }), TEMPO.map(function(t){ return t[1]; }));
+document.getElementById("note").innerHTML = scale("note", [1,2,3,4,5,6]);
+var KEY = "fb_sent_" + V;
+function sent(){ try { return localStorage.getItem(KEY) === "1"; } catch(e){ return false; } }
+if (sent()) { document.getElementById("form").hidden = true; document.getElementById("done").hidden = false; }
+if (!base) { var st = document.getElementById("status"); st.hidden = false; st.textContent = "Keine Verbindung zur Datenbank. Bitte später erneut versuchen."; }
+function val(n){ var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : null; }
+document.getElementById("form").onsubmit = function(ev){
+  ev.preventDefault();
+  var m = document.getElementById("msg"), r = { v: V };
+  ITEMS.forEach(function(it){ var x = val(it[0]); if (x) r[it[0]] = +x; });
+  var t = val("tempo"); if (t) r.tempo = t;
+  var n = val("note"); if (n) r.note = +n;
+  ["gut", "aendern", "sonst"].forEach(function(k){ var x = document.getElementById(k).value.trim(); if (x) r[k] = x.slice(0, 1500); });
+  if (Object.keys(r).length < 2) { m.textContent = " Bitte mindestens eine Frage beantworten."; return; }
+  if (!base) { m.textContent = " Keine Verbindung zur Datenbank."; return; }
+  r.tag = new Date().toISOString().slice(0, 10);
+  document.getElementById("send").disabled = true;
+  base.child(V).push(r).then(function(){
+    try { localStorage.setItem(KEY, "1"); } catch(e){}
+    document.getElementById("form").hidden = true; document.getElementById("done").hidden = false; window.scrollTo(0, 0);
+  }, function(e){ document.getElementById("send").disabled = false; m.textContent = " Fehler beim Speichern: " + e.code; });
+};
+/* Lehrendenbereich */
+var DATA = {}, SEL = V;
+function pinOk(){ try { return localStorage.getItem("lq_pin") === PIN || localStorage.getItem("ch_pin") === PIN; } catch(e){ return false; } }
+document.getElementById("lock").onclick = function(){
+  var a = document.getElementById("adm"), st = document.getElementById("status");
+  if (!a.hidden) { a.hidden = true; return; }
+  if (pinOk()) { openAdm(); return; }
+  st.hidden = false; st.innerHTML = '<div class="row"><label for="pin" style="margin:0">PIN</label><input id="pin" type="password" inputmode="numeric" style="width:120px"><button type="button" id="pinok">Freischalten</button></div>';
+  document.getElementById("pinok").onclick = function(){ if (document.getElementById("pin").value === PIN) { try { localStorage.setItem("lq_pin", PIN); } catch(e){} st.hidden = true; openAdm(); } else document.getElementById("pin").value = ""; };
+};
+function openAdm(){
+  document.getElementById("adm").hidden = false;
+  document.getElementById("vsel").innerHTML = Object.keys(UNITS).map(function(k){ return '<option value="' + k + '"' + (k === SEL ? " selected" : "") + '>' + esc(UNITS[k].t) + '</option>'; }).join("");
+  document.getElementById("vsel").onchange = function(){ SEL = this.value; draw(); };
+  if (base) base.on("value", function(sn){ DATA = sn.val() || {}; draw(); });
+}
+function rows(){ var o = DATA[SEL] || {}; return Object.keys(o).map(function(k){ return o[k]; }); }
+function fmt(x, d){ return x == null || isNaN(x) ? "" : x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function draw(){
+  var R = rows(), h = '<p>' + R.length + ' Antworten.</p>';
+  h += '<div class="tbl"><table class="res"><thead><tr><th>Aussage</th><th class="r">n</th><th class="r">Mittel (1 bis 5)</th><th>Verteilung 1 bis 5</th></tr></thead><tbody>';
+  var cols = ["#c0392b", "#e67e22", "#bdc3c7", "#7fb3a3", "#1b6e3a"];
+  ITEMS.forEach(function(it){
+    var xs = R.map(function(r){ return r[it[0]]; }).filter(function(x){ return x; }), n = xs.length;
+    var mean = n ? xs.reduce(function(a, b){ return a + b; }, 0) / n : NaN, c = [0,0,0,0,0];
+    xs.forEach(function(x){ c[x - 1]++; });
+    h += '<tr><td>' + esc(it[1]) + '</td><td class="r">' + n + '</td><td class="r"><b>' + fmt(mean, 1) + '</b></td><td><div class="bar" title="' + c.join(" / ") + '">' + (n ? c.map(function(k, i){ return k ? '<span style="width:' + (100 * k / n) + '%;background:' + cols[i] + '"></span>' : ''; }).join("") : '') + '</div></td></tr>';
+  });
+  var tc = {}; R.forEach(function(r){ if (r.tempo) tc[r.tempo] = (tc[r.tempo] || 0) + 1; });
+  var ns = R.map(function(r){ return r.note; }).filter(function(x){ return x; });
+  h += '<tr><td>Tempo</td><td class="r">' + Object.keys(tc).reduce(function(a, k){ return a + tc[k]; }, 0) + '</td><td colspan="2">' + TEMPO.map(function(t){ return esc(t[1]) + ': ' + (tc[t[0]] || 0); }).join(" · ") + '</td></tr>';
+  h += '<tr><td>Gesamteindruck (Schulnote)</td><td class="r">' + ns.length + '</td><td class="r"><b>' + fmt(ns.length ? ns.reduce(function(a, b){ return a + b; }, 0) / ns.length : NaN, 1) + '</b></td><td></td></tr></tbody></table></div>';
+  [["gut", "Was war gut und sollte bleiben?"], ["aendern", "Was soll ich ändern?"], ["sonst", "Sonst noch etwas?"]].forEach(function(f){
+    var T = shuffle(R.map(function(r){ return r[f[0]]; }).filter(function(x){ return x; }));
+    h += '<h3 style="margin-top:20px">' + esc(f[1]) + ' (' + T.length + ')</h3>' + (T.length ? T.map(function(t){ return '<div class="txt">' + esc(t) + '</div>'; }).join("") : '<p class="muted small">Noch keine Antworten.</p>');
+  });
+  h += '<p class="small muted" style="margin-top:14px">Freitexte in zufälliger Reihenfolge, damit sich Einzelpersonen nicht über den Zeitpunkt zuordnen lassen.</p>';
+  document.getElementById("out").innerHTML = h;
+}
+document.getElementById("csv").onclick = function(){
+  var cols = ["v", "tag"].concat(ITEMS.map(function(i){ return i[0]; }), ["tempo", "note", "gut", "aendern", "sonst"]);
+  var q = function(x){ x = x == null ? "" : String(x); return /[";\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var csv = "﻿" + cols.join(";") + "\n" + rows().map(function(r){ return cols.map(function(c){ return q(r[c]); }).join(";"); }).join("\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "feedback_" + SEL + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+};
+document.getElementById("clr").onclick = function(){
+  var b = this, m = document.getElementById("am");
+  if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "Wirklich alle Antworten dieser Einheit löschen?"; setTimeout(function(){ b.dataset.arm = ""; b.textContent = "Antworten löschen"; }, 5000); return; }
+  if (base) base.child(SEL).remove(); b.dataset.arm = ""; b.textContent = "Antworten löschen"; m.textContent = " gelöscht";
+};
+</script>
+</body>
+</html>
