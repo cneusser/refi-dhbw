@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stresstest-Tafel</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cp{border:1px solid var(--line);padding:14px 16px;margin:12px 0;background:#fff}
+.cp h3{margin-top:0}
+.tbl td.neg{color:var(--red);font-weight:700}
+.tbl tr.sol td{background:var(--panel);font-style:italic}
+.tbl tr.sc td{background:#e9ecee;font-weight:700}
+#adm[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Stresstest-Tafel Küstenwerkstatt</h1>
+  <p class="lead">ReFi II, Kapitel 3, Block 3.4. Jeder Breakout-Raum rechnet ein Szenario mit dem <a href="tools-k2.html#dscr" target="_blank" rel="noopener">Tool Kapitalbedarf und DSCR</a> (oder Excel C01) und trägt das Ergebnis hier ein. Die Tafel zeigt alle Räume nebeneinander.</p>
+  <div id="status" class="note" hidden></div>
+
+  <div class="cp">
+    <h3>Szenarien</h3>
+    <div class="tbl"><table><thead><tr><th>Raum</th><th>Szenario</th><th>So stellen Sie es im Tool ein</th></tr></thead><tbody>
+      <tr><td>1, 5</td><td>Absatz −20 %</td><td>Absatz in % des Plans auf 80</td></tr>
+      <tr><td>2, 6</td><td>Preis −10 %</td><td>Preis je Board auf 720 €</td></tr>
+      <tr><td>3, 7</td><td>Material +10 %</td><td>Material je Board auf 330 €</td></tr>
+      <tr><td>4, 8</td><td>Basisplan, tilgungsfrei im Jahr 1</td><td>Häkchen tilgungsfreies erstes Jahr</td></tr>
+    </tbody></table></div>
+    <p class="small">Danach in jedem Raum: Welche Gegenmaßnahme hält die Kasse in Ihrem Szenario in allen Jahren positiv (mehr Eigenkapital, längeres Lieferantenziel, tilgungsfreies Jahr)? Mit Betrag ausprobieren.</p>
+  </div>
+
+  <div class="cp">
+    <h3>Ergebnis Ihres Raums eintragen</h3>
+    <div class="fields">
+      <div><label for="raum">Raum oder Gruppe</label><input id="raum" maxlength="20" placeholder="z. B. Raum 3"></div>
+      <div><label for="sz">Szenario</label><select id="sz"><option value="">bitte wählen</option><option value="a">Absatz −20 %</option><option value="p">Preis −10 %</option><option value="m">Material +10 %</option><option value="t">Basisplan, tilgungsfrei</option></select></div>
+      <div><label for="k1">Kasse Jahr 1 (Tsd. €)</label><input id="k1" inputmode="decimal"></div>
+      <div><label for="k2">Kasse Jahr 2 (Tsd. €)</label><input id="k2" inputmode="decimal"></div>
+      <div><label for="ds">DSCR Jahr 2</label><input id="ds" inputmode="decimal"></div>
+      <div><label for="mn">Gegenmaßnahme mit Betrag</label><input id="mn" maxlength="120" placeholder="z. B. Eigenkapital +35 Tsd. €"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="send" type="button">Eintragen</button><span id="msg" class="small"></span></div>
+  </div>
+
+  <h2>Tafel</h2>
+  <div class="tbl"><table><thead><tr><th>Raum</th><th class="r">Kasse Jahr 1</th><th class="r">Kasse Jahr 2</th><th class="r">DSCR Jahr 2</th><th>Gegenmaßnahme</th></tr></thead><tbody id="board"></tbody></table></div>
+  <p class="small muted">Werte in Tsd. €. Rot: Kasse im Minus, also Kapitallücke. Nicht der Basisplan bestimmt die Finanzierung, sondern das ungünstige Szenario, das man noch tragen will.</p>
+
+  <p style="margin-top:28px"><button id="lock" type="button" class="ghost">Lehrendenbereich</button></p>
+  <section id="adm" hidden>
+    <h2>Lehrendenbereich</h2>
+    <div class="row"><button id="rev" type="button">Lösung einblenden</button><button id="clr" type="button" class="ghost">Tafel leeren</button><span id="am" class="small"></span></div>
+    <p class="small">Die Lösung erscheint als graue Zeile je Szenario bei allen. Sie entspricht Folie 25 im Foliensatz Kapitel 3.</p>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+var PIN="2311", db=getDb(), base=db?db.ref("refi/stress0412"):null, E={}, REV=false;
+var SZ={a:"Absatz −20 %",p:"Preis −10 %",m:"Material +10 %",t:"Basisplan, tilgungsfrei im Jahr 1"};
+var SOL={a:[-28.2,-19.7,1.34,"Lücke rund 30 Tsd. €"],p:[-24.0,-4.3,1.79,"Lücke in zwei Jahren"],m:[-6.8,37.4,2.78,"kurze Lücke im Anlaufjahr"],t:[26.2,81.4,3.12,"Puffer 26 Tsd. €"]};
+function num(s){ s=String(s||"").trim().replace(/\s/g,"").replace("−","-"); if(!s) return NaN; return parseFloat(s.replace(",",".")); }
+function f(v,d){ return v==null||isNaN(v)?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function render(){
+  var rows=Object.keys(E).map(function(k){ return E[k]; });
+  var html=["a","p","m","t"].map(function(s){
+    var R=rows.filter(function(r){ return r.sz===s; }).sort(function(a,b){ return String(a.raum).localeCompare(String(b.raum),"de",{numeric:true}); });
+    if(!R.length && !REV) return "";
+    var h='<tr class="sc"><td colspan="5">'+esc(SZ[s])+'</td></tr>';
+    h+=R.map(function(r){ return '<tr><td>'+esc(r.raum)+'</td><td class="r'+(r.k1<0?' neg':'')+'">'+f(r.k1,1)+'</td><td class="r'+(r.k2<0?' neg':'')+'">'+f(r.k2,1)+'</td><td class="r">'+f(r.ds,2)+'</td><td>'+esc(r.mn||"")+'</td></tr>'; }).join("");
+    if(REV){ var q=SOL[s]; h+='<tr class="sol"><td>Lösung</td><td class="r'+(q[0]<0?' neg':'')+'">'+f(q[0],1)+'</td><td class="r'+(q[1]<0?' neg':'')+'">'+f(q[1],1)+'</td><td class="r">'+f(q[2],2)+'</td><td>'+esc(q[3])+'</td></tr>'; }
+    return h; }).join("");
+  if(REV) html='<tr class="sol"><td>Basisplan (Lösung)</td><td class="r">6,2</td><td class="r">62,2</td><td class="r">3,26</td><td>knapp, aber positiv</td></tr>'+html;
+  document.getElementById("board").innerHTML=html||'<tr><td colspan="5" class="muted">Noch keine Einträge.</td></tr>';
+}
+render();
+if(!base){ var st=document.getElementById("status"); st.hidden=false; st.textContent="Keine Verbindung zur Datenbank: Bitte Ergebnisse im Teams-Chat posten."; }
+else{
+  base.child("e").on("value",function(sn){ E=sn.val()||{}; render(); });
+  base.child("reveal").on("value",function(sn){ REV=!!sn.val(); render(); var b=document.getElementById("rev"); if(b) b.textContent=REV?"Lösung ausblenden":"Lösung einblenden"; });
+}
+document.getElementById("send").onclick=function(){
+  var m=document.getElementById("msg"), r={raum:document.getElementById("raum").value.trim().slice(0,20), sz:document.getElementById("sz").value,
+    k1:num(document.getElementById("k1").value), k2:num(document.getElementById("k2").value), ds:num(document.getElementById("ds").value), mn:document.getElementById("mn").value.trim().slice(0,120)};
+  if(!r.raum||!r.sz){ m.textContent=" Bitte Raum und Szenario angeben."; return; }
+  if(isNaN(r.k1)||isNaN(r.k2)||isNaN(r.ds)){ m.textContent=" Bitte Kasse Jahr 1, Jahr 2 und DSCR als Zahl eintragen."; return; }
+  if(!base){ m.textContent=" Keine Datenbank, bitte im Teams-Chat posten."; return; }
+  var key=(r.raum+"_"+r.sz).toLowerCase().replace(/[^a-z0-9äöüß_]/g,"");
+  r.ts=firebase.database.ServerValue.TIMESTAMP;
+  base.child("e").child(key).set(r).then(function(){ m.textContent=" eingetragen; Korrektur überschreibt den Eintrag."; },function(e){ m.textContent=" Fehler: "+e.code; });
+};
+function pinOk(){ try{ return localStorage.getItem("lq_pin")===PIN||localStorage.getItem("ch_pin")===PIN; }catch(e){ return false; } }
+document.getElementById("lock").onclick=function(){
+  var a=document.getElementById("adm"), st=document.getElementById("status");
+  if(!a.hidden){ a.hidden=true; return; }
+  if(pinOk()){ a.hidden=false; return; }
+  st.hidden=false; st.innerHTML='<div class="row"><label for="pin" style="margin:0">PIN</label><input id="pin" type="password" inputmode="numeric" style="width:120px"><button type="button" id="pinok">Freischalten</button></div>';
+  document.getElementById("pinok").onclick=function(){ if(document.getElementById("pin").value===PIN){ try{ localStorage.setItem("lq_pin",PIN); }catch(e){} st.hidden=true; a.hidden=false; } else document.getElementById("pin").value=""; };
+};
+document.getElementById("rev").onclick=function(){ if(base) base.child("reveal").set(!REV); };
+document.getElementById("clr").onclick=function(){ var b=this, m=document.getElementById("am");
+  if(b.dataset.arm!=="1"){ b.dataset.arm="1"; b.textContent="Wirklich leeren?"; setTimeout(function(){ b.dataset.arm=""; b.textContent="Tafel leeren"; },4000); return; }
+  if(base){ base.child("e").remove(); base.child("reveal").set(false); } b.dataset.arm=""; b.textContent="Tafel leeren"; m.textContent=" geleert"; };
+</script>
+</body>
+</html>

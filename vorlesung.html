@@ -11,12 +11,22 @@
 .mat li:first-child{border-top:none}
 .chap .inh{font-size:13px;color:var(--grey);margin:4px 0 0;padding-left:18px}
 .chap .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:700}
+.now{border:2px solid var(--red);background:#fff;padding:18px 20px;margin:18px 0 8px}
+.now .lab{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--red);font-weight:700}
+.now h2{margin:4px 0 2px;font-size:24px}
+.now .when{color:var(--grey);margin-bottom:10px}
+.now .cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.now .cols>*{min-width:0}
+.now h3{margin:6px 0 4px;font-size:17px}
+.now .mat li{font-size:15px}
+.teilnote{color:var(--grey);font-size:14px;margin:-4px 0 0}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>Vorlesungsunterlagen</h1>
   <p class="lead">Je Kapitel die Foliensätze als PDF, die passenden Tools, ein Selbsttest und die Literatur. Rechts neben der Kapitelnummer stehen die Termine; rot ist der nächste Termin.</p>
+  <div id="now"></div>
   <div id="list"></div>
   <div class="panel grey">
     <h3 style="margin-top:0">Selbstlernphasen</h3>
@@ -28,15 +38,24 @@
 <script>
 (function(){
   var B={fertig:'<span class="badge ok">verfügbar</span>',heute:'<span class="badge red">'+(KURS.next?esc(KURS.next.d.split("-").reverse().join(".")):'aktuell')+'</span>',folgt:'<span class="badge grey">folgt</span>',behandelt:'<span class="badge grey">behandelt</span>'};
-  var h="";
-  KURS.teile.forEach(function(t){
-    h+='<h2>'+esc(t.titel)+'</h2><div class="tiles">';
+  var h="", N=KURS.next, cur=N?N.ch:[];
+  var teile=KURS.teile.slice().sort(function(a,b){ function has(t){ return t.kapitel.some(function(k){ return cur.indexOf(k.id)>=0; })?0:1; } return has(a)-has(b); });
+  if(N && cur.length){
+    var ks=[]; KURS.teile.forEach(function(t){ t.kapitel.forEach(function(k){ if(cur.indexOf(k.id)>=0) ks.push([t,k]); }); });
+    var nh='<div class="now"><div class="lab">'+(N.d===KURS.today?'Heute':'Nächster Termin')+'</div><h2>'+esc(ks[0][0].titel.split(":")[0])+': '+ks.map(function(x){ return 'Kapitel '+x[1].nr+' '+esc(x[1].titel); }).join(" und ")+'</h2><div class="when">'+esc(KURS.fmt(N))+'</div>';
+    if(N.items) nh+='<ul class="inh" style="font-size:15px;color:var(--ink);margin:0 0 8px;padding-left:18px">'+N.items.map(function(i){ return '<li><b>'+esc(i[0])+'.</b> '+esc(i[1])+'</li>'; }).join("")+'</ul>';
+    nh+='<div class="cols">'+ks.map(function(x){ var k=x[1]; return '<div><h3>Kapitel '+k.nr+': '+esc(k.titel)+'</h3>'+(k.material?'<ul class="mat">'+k.material.map(function(m){ return '<li><a href="'+m.href+'">'+esc(m.t)+'</a></li>'; }).join("")+'</ul>':'<p class="small muted">Unterlagen folgen.</p>')+'</div>'; }).join("")+'</div>';
+    if(N.link) nh+='<p style="margin:12px 0 0"><a class="btn red" style="text-decoration:none" href="'+N.link[0]+'">'+esc(N.link[1])+'</a></p>';
+    document.getElementById("now").innerHTML=nh+'</div>';
+  }
+  teile.forEach(function(t,ti){
+    h+='<h2>'+esc(t.titel)+'</h2>'+(ti>0&&cur.length?'<p class="teilnote">Abgeschlossen, für die Klausur am 17.12. weiterhin relevant.</p>':'')+'<div class="tiles">';
     t.kapitel.forEach(function(k){
       h+='<div class="tile chap'+(k.status==="heute"?' today':'')+'" id="'+k.id+'"><span class="k">Kapitel '+k.nr+' '+KURS.badge(k)+'</span><span class="h">'+esc(k.titel)+'</span><span class="d">'+esc(k.leit)+'</span>'+
         '<ul class="inh">'+k.inhalt.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
       if(k.material){ h+='<ul class="mat">'+k.material.map(function(m){return '<li><a href="'+m.href+'">'+esc(m.t)+'</a></li>';}).join("")+'</ul>'; }
       else h+='<p class="small muted" style="margin-top:10px">'+(k.status==="behandelt"?'Unterlagen im Teams-Kanal des Kurses. Die überarbeitete Fassung erscheint hier.':'Unterlagen werden vor dem Termin freigeschaltet.')+'</p>';
-      if(k.quiz||k.refs) h+='<div class="acts">'+(k.quiz?'<a href="live-admin.html?set='+k.quiz+'">Live-Quiz am Beamer starten</a><a href="live-quiz.html?solo='+k.quiz+'">Live-Quiz allein üben</a><a href="pruefung.html">Selbsttest</a>':'')+(k.refs?'<a href="links.html#'+k.refs+'">Literatur</a>':'')+'</div>';
+      if(k.quiz||k.refs) h+='<div class="acts">'+(k.quiz?'<a href="live-admin.html?set='+k.quiz+'">Live-Quiz starten (Spielleitung)</a><a href="live-quiz.html?solo='+k.quiz+'">Live-Quiz allein üben</a><a href="pruefung.html">Selbsttest</a>':'')+(k.refs?'<a href="links.html#'+k.refs+'">Literatur</a>':'')+'</div>';
       h+='</div>';
     });
     h+='</div>';

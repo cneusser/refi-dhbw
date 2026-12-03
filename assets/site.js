@@ -1,4 +1,4 @@
-window.REFI_VERSION='v0.14'; window.REFI_STAND='30.11.2026';
+window.REFI_VERSION='v0.15'; window.REFI_STAND='03.12.2026';
 /* Kopf, Navigation und Fuß für alle Seiten */
 (function(){
   var NAV=[["index.html","Start"],["vorlesung.html","Vorlesung"],["organizer.html","Advance Organizer"],["live-quiz.html","Live-Quiz"],["tools.html","Tools"],["pruefung.html","Prüfung"],["glossar.html","Glossar"],["formeln.html","Formeln"],["fragen.html","Fragen"],["links.html","Links"]];

@@ -1,5 +1,13 @@
 # Änderungen
 
+## v0.15 (03.12.2026)
+
+- Termine 04.12., 08.12. und 10.12. online in Teams; der 04.12. beginnt mit dem Rest von Kapitel 3 (ab Folie 23).
+- Neue Stresstest-Tafel (stresstest.html): Breakout-Räume tragen ihr Szenario ein, die Tafel zeigt alle Räume nebeneinander; Lösung im Lehrendenbereich einblendbar.
+- Vorlesungsunterlagen: ReFi II steht jetzt vor ReFi I; oben ein Kasten mit dem aktuellen Termin, seinen Kapiteln und Unterlagen.
+- Kapitel 3: neue Übungsfolie 24 (Stresstest in Breakout-Räumen), folgende Folien rücken um eins. Kapitel 4: Flip und Gesamtfall für online angepasst. PDFs aktualisiert.
+- Flip-Seite 08.12. für den Online-Termin angepasst.
+
 ## v0.14 (30.11.2026)
 
 - Neue Formelsammlung (formeln.html, Menüpunkt Formeln, dazu unterlagen/ReFi_Formelsammlung.pdf): 54 Formeln aus ReFi I und II mit Legende aller Symbole, Herleitung, Rechenbeispiel, typischer Falle und Verweis auf die Folie.
