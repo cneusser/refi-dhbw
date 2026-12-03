@@ -48,7 +48,7 @@ window.QSETS = {
   {q:"Wann schreibt man die Executive Summary?",o:["Zuerst", "Zuletzt", "Nie", "Nur für Banken"],a:1,e:"Sie verdichtet den fertigen Plan."},
   {q:"Typisches Warnzeichen im Business Plan?",o:["Quellen je Zahl", "Hockeyschläger ohne Begründung", "Stresstest", "Planbilanz"],a:1,e:"Planungsfehlschluss: Optimismus bei Dauer und Wachstum."}
  ]},
- flip: { title: "Video-Check 08.12.: Außen- und Innenfinanzierung", qs: [
+ flip: { title: "Video-Check Kapitel 4: Außen- und Innenfinanzierung", qs: [
   {q:"Annuitäten- und Abzahlungsdarlehen über 100.000 € zu 5 %, 5 Jahre. Welches kostet mehr Zinsen?",o:["das Annuitätendarlehen, weil anfangs weniger getilgt wird","das Abzahlungsdarlehen, weil die erste Rate höher ist","beide gleich viel, weil Zins und Laufzeit gleich sind","das hängt vom Steuersatz ab"],a:0,e:"Bei der Annuität ist die Tilgung anfangs kleiner, die Restschuld bleibt länger hoch: 15.487 € gegen 15.000 € Zinsen."},
   {q:"Eine Dreiprozentanleihe notiert zu 100. Der Marktzins steigt auf 4 %. Was passiert mit dem Kurs?",o:["er fällt auf rund 95,55","er steigt auf rund 104,71","er bleibt bei 100, weil der Kupon fest ist","er fällt auf 75, weil der Zins um ein Drittel steigt"],a:0,e:"Kurs = Barwert von Kupons und Rückzahlung. Mit 4 % abgezinst sind die festen Zahlungen weniger wert."},
   {q:"2 % Skonto bei 10 Tagen, netto 30 Tage. Welchem Jahreszins entspricht es, das Skonto nicht zu ziehen (Näherung)?",o:["rund 37 %","rund 2 %","rund 12 %","rund 24 %"],a:0,e:"2 / 98 × 360 / 20 = 36,7 %. Der Lieferantenkredit wirkt kostenlos und ist oft der teuerste Kredit."},

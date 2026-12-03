@@ -1,5 +1,10 @@
 # Änderungen
 
+## v0.17 (03.12.2026)
+
+- Kapitel 4 neu verteilt: 08.12. online Blöcke 4.1 und 4.2 plus Start Gesamtfall; die Blöcke 4.3 und 4.4 im Selbststudium mit drei Videos (Video 1 und 2 am 08.12. um 13 Uhr vor Teil 2 des Gesamtfalls, Video 3 bis 10.12.). Video-Check am 10.12.
+- Seite flip-0812.html umgebaut (Kapitel 4: Videos und Gesamtfall), Checkpoints 14:30 und 15:45. Termine 08.12. und 10.12. aktualisiert. Foliensätze Kapitel 3 und 4 (PDF) angepasst.
+
 ## v0.16 (03.12.2026)
 
 - Neue Seite feedback.html: anonymes Kurzfeedback zu einer Lehreinheit (sechs Aussagen auf einer Skala von 1 bis 5, Tempo, Schulnote, drei offene Fragen). Einheit über ?v=be (Break-Even) oder ?v=en (Sourcing). Lehrendenbereich mit PIN: Mittelwerte, Verteilungen, Freitexte in zufälliger Reihenfolge, CSV-Export, Löschen.
