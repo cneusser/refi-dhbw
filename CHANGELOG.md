@@ -2,7 +2,7 @@
 
 ## v0.18 (06.12.2026)
 
-- Seite Kapitel 4 (flip-0812.html): YouTube-Videos werden direkt eingebettet (youtube-nocookie, 16:9, auch mobil). Video 1 ist fest hinterlegt; weitere Links im Lehrendenbereich eintragen, YouTube- und Teams-Links funktionieren.
+- Seite Kapitel 4 (flip-0812.html): YouTube-Videos werden direkt eingebettet (youtube-nocookie, 16:9, auch mobil). Video 1 und 2 sind fest hinterlegt; weitere Links im Lehrendenbereich eintragen, YouTube- und Teams-Links funktionieren.
 
 ## v0.17 (03.12.2026)
 
