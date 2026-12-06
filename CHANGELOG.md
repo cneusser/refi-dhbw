@@ -1,5 +1,9 @@
 # Änderungen
 
+## v0.18 (06.12.2026)
+
+- Seite Kapitel 4 (flip-0812.html): YouTube-Videos werden direkt eingebettet (youtube-nocookie, 16:9, auch mobil). Video 1 ist fest hinterlegt; weitere Links im Lehrendenbereich eintragen, YouTube- und Teams-Links funktionieren.
+
 ## v0.17 (03.12.2026)
 
 - Kapitel 4 neu verteilt: 08.12. online Blöcke 4.1 und 4.2 plus Start Gesamtfall; die Blöcke 4.3 und 4.4 im Selbststudium mit drei Videos (Video 1 und 2 am 08.12. um 13 Uhr vor Teil 2 des Gesamtfalls, Video 3 bis 10.12.). Video-Check am 10.12.
