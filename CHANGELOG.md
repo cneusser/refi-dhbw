@@ -1,5 +1,9 @@
 # Änderungen
 
+## v0.19 (10.12.2026)
+
+- Probeklausur 2026 (Aufgaben und Lösung mit Punktevergabe) als PDF zum Herunterladen, mit Hinweis „Neu“ auf der Startseite und auf der Seite Prüfungsvorbereitung.
+
 ## v0.18 (06.12.2026)
 
 - Seite Kapitel 4 (flip-0812.html): YouTube-Videos werden direkt eingebettet (youtube-nocookie, 16:9, auch mobil). Alle drei Videos sind fest hinterlegt; weitere Links im Lehrendenbereich eintragen, YouTube- und Teams-Links funktionieren.

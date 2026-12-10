@@ -85,3 +85,5 @@ main{min-width:0;width:100%}
 .toolnav a.on{background:var(--red);border-color:var(--red);color:#fff}
 .toolhint{margin-top:18px}
 section.tool[hidden]{display:none!important}
+
+.panel.pk{border:2px solid var(--red);background:#fff;margin:16px 0}

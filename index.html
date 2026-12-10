@@ -13,6 +13,7 @@
   <p class="lead">Begleitseite zur Vorlesung im Modul T3WIW2003, Wirtschaftsingenieurwesen, Kurs TWIE25A. Hier finden Sie Unterlagen, Live-Quiz, die Prozesskosten-Challenge, Rechentools, Prüfungsvorbereitung, Glossar, Literatur und einen Fragenkanal.</p>
 
   <div class="panel grey" id="heute"></div>
+  <div id="pk"></div>
 
   <div class="tiles">
     <a class="tile" href="vorlesung.html"><span class="k">Unterlagen</span><span class="h">Vorlesung</span><span class="d">Foliensätze je Kapitel als PDF, Arbeitsaufträge und Selbstlernphasen.</span><span class="go">Öffnen</span></a>
@@ -30,6 +31,7 @@
 <script src="assets/kurs.js"></script>
 <script>
 (function(){
+  document.getElementById("pk").innerHTML = window.PROBEKLAUSUR_HTML || "";
   var n = KURS.next, el = document.getElementById("heute");
   if (!n) { el.innerHTML = '<b>Alle Termine sind vorbei.</b> <span class="small">Die Unterlagen bleiben online.</span>'; return; }
   var isToday = n.d === KURS.today;
