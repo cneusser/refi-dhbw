@@ -1,5 +1,9 @@
 # Änderungen
 
+## v0.20 (10.12.2026)
+
+- Neue Seite lehrevaluation.html mit Kachel auf der Startseite: anonyme Lehrevaluation in Anlehnung an evasys (zehn Fragen auf einer Skala von 1 bis 7, zwei offene Fragen: was war gut, was kann ich besser machen). Lehrendenbereich mit PIN: Mittelwert, Median, Verteilung, Vergleich mit evasys SoSe 2025, Freitexte, CSV-Export.
+
 ## v0.19 (10.12.2026)
 
 - Probeklausur 2026 (Aufgaben und Lösung mit Punktevergabe) als PDF zum Herunterladen, mit Hinweis „Neu“ auf der Startseite und auf der Seite Prüfungsvorbereitung.

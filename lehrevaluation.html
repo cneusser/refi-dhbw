@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lehrevaluation ReFi</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q .t{font-weight:700;margin-bottom:8px;max-width:75ch;display:block;font-size:inherit;color:var(--ink)}
+.sc{display:flex;flex-wrap:wrap;gap:6px}
+.sc label{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 10px;border:1px solid var(--line);cursor:pointer;font-weight:700;background:#fff;user-select:none}
+.sc input{position:absolute;opacity:0;width:1px;height:1px}
+.sc input:checked+span{color:#fff}
+.sc label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.sc input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--grey);max-width:360px;margin-top:4px}
+.sc label{min-width:40px}
+.sec{margin-top:22px}
+textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:1px solid var(--line)}
+.thanks{border:2px solid var(--ok,#1b6e3a);padding:16px 18px;margin:16px 0;background:#fff}
+.bar{display:flex;height:16px;background:var(--panel);max-width:320px}
+.bar span{display:block;height:100%}
+.res td{vertical-align:middle}
+.txt{border-top:1px dashed var(--line);padding:8px 0;max-width:85ch;white-space:pre-wrap}
+#adm[hidden],#form[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Lehrevaluation Finanz- und Rechnungswesen</h1>
+  <p class="lead">Drei Minuten, anonym. Mich interessiert vor allem, wie gut die Vorlesung für Sie war, was Sie gut fanden und was ich besser machen kann. Es werden keine Namen, Matrikelnummern oder Geräte gespeichert; Freitexte bitte ohne Namen.</p>
+  <div id="status" class="note" hidden></div>
+
+  <form id="form" novalidate>
+    <h2 class="sec">Vorlesung und Dozent</h2>
+    <p class="small muted">Wie stark stimmen Sie zu? 1 überhaupt nicht, 7 voll und ganz.</p>
+    <div id="items"></div>
+    <h2 class="sec">Anforderungen</h2>
+    <p class="small muted">4 ist genau richtig.</p>
+    <div id="anf"></div>
+    <h2 class="sec">Gesamtbewertung</h2>
+    <div id="ges"></div>
+    <h2 class="sec">Ihre Rückmeldung</h2>
+    <div class="q"><label class="t" for="gut">Was war besonders gut und sollte so bleiben?</label><textarea id="gut" maxlength="1500"></textarea></div>
+    <div class="q"><label class="t" for="besser">Was kann ich besser machen? Gern konkret: Kapitel, Folie, Übung, Tempo, Online oder Präsenz.</label><textarea id="besser" maxlength="1500"></textarea></div>
+    <div class="row" style="margin-top:12px"><button id="send" type="submit">Evaluation absenden</button><span id="msg" class="small"></span></div>
+  </form>
+  <div id="done" class="thanks" hidden><b>Danke für Ihre Rückmeldung.</b> Sie ist anonym gespeichert. Ich werte sie aus und nehme sie in die Überarbeitung für den nächsten Jahrgang mit.</div>
+
+  <p style="margin-top:30px"><button id="lock" type="button" class="ghost">Lehrendenbereich</button></p>
+  <section id="adm" hidden>
+    <h2>Auswertung</h2>
+    <div class="row"><button id="csv" type="button" class="ghost">CSV herunterladen</button><button id="clr" type="button" class="ghost">Antworten löschen</button><span id="am" class="small"></span></div>
+    <div id="out"></div>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* Lehrevaluation TWIE25A, Skala 1 bis 7 wie evasys. ref = Mittelwert evasys SoSe 2025 (TWIW24C, n = 16), soweit die Frage vergleichbar ist. */
+var RUNDE = "le26";
+var ITEMS = [
+  ["struktur", "Die Vorlesung war klar strukturiert. Ich wusste, wo wir im Stoff stehen.", 5.7],
+  ["verst", "Auch komplexe Sachverhalte wurden mir verständlich.", 5.9],
+  ["praxis", "Praxisbeispiele und Fälle haben mir beim Verstehen geholfen.", null],
+  ["feedback", "Fragen und Beiträge der Studierenden hat der Dozent konstruktiv aufgegriffen.", 6.5],
+  ["material", "Folien, Übungen und Webseite haben meinen Lernfortschritt unterstützt.", 5.6],
+  ["klausur", "Ich fühle mich gut auf die Klausur vorbereitet.", null]
+];
+var ANF = [
+  ["fuelle", "Die Stofffülle war für mich ...", "viel zu gering", "viel zu groß", 5.1],
+  ["niveau", "Das Niveau war für mich ...", "viel zu niedrig", "viel zu hoch", 4.3]
+];
+var GES = [
+  ["zufr", "Wie zufrieden sind Sie insgesamt mit der Lehrveranstaltung?", "sehr unzufrieden", "sehr zufrieden", 6.4],
+  ["dozent", "Wie gut war der Dozent insgesamt?", "sehr schlecht", "sehr gut", null]
+];
+var ALL = ITEMS.map(function(i){ return { k: i[0], t: i[1], lo: "überhaupt nicht", hi: "voll und ganz", ref: i[2] }; })
+  .concat(ANF.map(function(i){ return { k: i[0], t: i[1], lo: i[2], hi: i[3], ref: i[4], mid: true }; }))
+  .concat(GES.map(function(i){ return { k: i[0], t: i[1], lo: i[2], hi: i[3], ref: i[4] }; }));
+var PIN = "2311", db = getDb(), base = db ? db.ref("refi/feedback/" + RUNDE) : null;
+function q(it){ return '<div class="q"><div class="t">' + esc(it.t) + '</div><div class="sc">' + [1,2,3,4,5,6,7].map(function(v){ return '<label><input type="radio" name="' + it.k + '" value="' + v + '"><span>' + v + '</span></label>'; }).join("") + '</div><div class="ends"><span>1 ' + esc(it.lo) + '</span><span>7 ' + esc(it.hi) + '</span></div></div>'; }
+document.getElementById("items").innerHTML = ALL.slice(0, ITEMS.length).map(q).join("");
+document.getElementById("anf").innerHTML = ALL.slice(ITEMS.length, ITEMS.length + ANF.length).map(q).join("");
+document.getElementById("ges").innerHTML = ALL.slice(ITEMS.length + ANF.length).map(q).join("");
+var KEY = "fb_sent_" + RUNDE;
+function sent(){ try { return localStorage.getItem(KEY) === "1"; } catch(e){ return false; } }
+if (sent()) { document.getElementById("form").hidden = true; document.getElementById("done").hidden = false; }
+if (!base) { var st = document.getElementById("status"); st.hidden = false; st.textContent = "Keine Verbindung zur Datenbank. Bitte später erneut versuchen."; }
+function val(n){ var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : null; }
+document.getElementById("form").onsubmit = function(ev){
+  ev.preventDefault();
+  var m = document.getElementById("msg"), r = {};
+  ALL.forEach(function(it){ var x = val(it.k); if (x) r[it.k] = +x; });
+  ["gut", "besser"].forEach(function(k){ var x = document.getElementById(k).value.trim(); if (x) r[k] = x.slice(0, 1500); });
+  if (!Object.keys(r).length) { m.textContent = " Bitte mindestens eine Frage beantworten."; return; }
+  if (!base) { m.textContent = " Keine Verbindung zur Datenbank."; return; }
+  r.tag = new Date().toISOString().slice(0, 10);
+  document.getElementById("send").disabled = true;
+  base.push(r).then(function(){
+    try { localStorage.setItem(KEY, "1"); } catch(e){}
+    document.getElementById("form").hidden = true; document.getElementById("done").hidden = false; window.scrollTo(0, 0);
+  }, function(e){ document.getElementById("send").disabled = false; m.textContent = " Fehler beim Speichern: " + e.code; });
+};
+/* Lehrendenbereich */
+var DATA = {};
+function pinOk(){ try { return localStorage.getItem("lq_pin") === PIN || localStorage.getItem("ch_pin") === PIN; } catch(e){ return false; } }
+document.getElementById("lock").onclick = function(){
+  var a = document.getElementById("adm"), st = document.getElementById("status");
+  if (!a.hidden) { a.hidden = true; return; }
+  if (pinOk()) { openAdm(); return; }
+  st.hidden = false; st.innerHTML = '<div class="row"><label for="pin" style="margin:0">PIN</label><input id="pin" type="password" inputmode="numeric" style="width:120px"><button type="button" id="pinok">Freischalten</button></div>';
+  document.getElementById("pinok").onclick = function(){ if (document.getElementById("pin").value === PIN) { try { localStorage.setItem("lq_pin", PIN); } catch(e){} st.hidden = true; openAdm(); } else document.getElementById("pin").value = ""; };
+};
+function openAdm(){ document.getElementById("adm").hidden = false; if (base) base.on("value", function(sn){ DATA = sn.val() || {}; draw(); }); }
+function rows(){ return Object.keys(DATA).map(function(k){ return DATA[k]; }); }
+function fmt(x, d){ return x == null || isNaN(x) ? "" : x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function median(xs){ var s = xs.slice().sort(function(a, b){ return a - b; }), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : NaN; }
+function draw(){
+  var R = rows(), h = '<p>' + R.length + ' Fragebögen.</p>';
+  h += '<div class="tbl"><table class="res"><thead><tr><th>Aussage</th><th class="r">n</th><th class="r">Mittel</th><th class="r">Median</th><th class="r">SoSe 2025</th><th>Verteilung 1 bis 7</th></tr></thead><tbody>';
+  var cols = ["#c0392b", "#e0743a", "#e9b04c", "#bdc3c7", "#9cc5b5", "#4f9a78", "#1b6e3a"], mids = ["#7fa7c9", "#a9c4dc", "#d5e1ec", "#1b6e3a", "#e9c9a0", "#e0a060", "#c0392b"];
+  ALL.forEach(function(it){
+    var xs = R.map(function(r){ return r[it.k]; }).filter(function(x){ return x; }), n = xs.length;
+    var mean = n ? xs.reduce(function(a, b){ return a + b; }, 0) / n : NaN, c = [0,0,0,0,0,0,0], cc = it.mid ? mids : cols;
+    xs.forEach(function(x){ c[x - 1]++; });
+    h += '<tr><td>' + esc(it.t) + '</td><td class="r">' + n + '</td><td class="r"><b>' + fmt(mean, 1) + '</b></td><td class="r">' + fmt(median(xs), 1) + '</td><td class="r muted">' + (it.ref != null ? fmt(it.ref, 1) : "") + '</td><td><div class="bar" title="' + c.join(" / ") + '">' + (n ? c.map(function(k, i){ return k ? '<span style="width:' + (100 * k / n) + '%;background:' + cc[i] + '"></span>' : ''; }).join("") : '') + '</div></td></tr>';
+  });
+  h += '</tbody></table></div><p class="small muted">SoSe 2025: evasys-Mittelwerte Kurs TWIW24C (n = 16), soweit die Frage vergleichbar ist. Bei Stofffülle und Niveau ist 4 genau richtig.</p>';
+  [["gut", "Was war besonders gut?"], ["besser", "Was kann ich besser machen?"]].forEach(function(f){
+    var T = shuffle(R.map(function(r){ return r[f[0]]; }).filter(function(x){ return x; }));
+    h += '<h3 style="margin-top:20px">' + esc(f[1]) + ' (' + T.length + ')</h3>' + (T.length ? T.map(function(t){ return '<div class="txt">' + esc(t) + '</div>'; }).join("") : '<p class="muted small">Noch keine Antworten.</p>');
+  });
+  h += '<p class="small muted" style="margin-top:14px">Freitexte in zufälliger Reihenfolge, damit sich Einzelpersonen nicht über den Zeitpunkt zuordnen lassen.</p>';
+  document.getElementById("out").innerHTML = h;
+}
+document.getElementById("csv").onclick = function(){
+  var cols = ["tag"].concat(ALL.map(function(i){ return i.k; }), ["gut", "besser"]);
+  var qq = function(x){ x = x == null ? "" : String(x); return /[";\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  var csv = "﻿" + cols.join(";") + "\n" + rows().map(function(r){ return cols.map(function(c){ return qq(r[c]); }).join(";"); }).join("\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "lehrevaluation_" + RUNDE + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+};
+document.getElementById("clr").onclick = function(){
+  var b = this, m = document.getElementById("am");
+  if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "Wirklich alle Antworten löschen?"; setTimeout(function(){ b.dataset.arm = ""; b.textContent = "Antworten löschen"; }, 5000); return; }
+  if (base) base.remove(); b.dataset.arm = ""; b.textContent = "Antworten löschen"; m.textContent = " gelöscht";
+};
+</script>
+</body>
+</html>
